@@ -1,0 +1,14 @@
+{
+	"name": "HitboxPlus_Install",
+	"tree": {
+		"$className": "Folder",
+		"HitboxPlus": { "$path": "src/HitboxPlus" },
+		"HitboxPlusServer": { "$path": "bootstrap/HitboxPlusServer.server.luau" },
+		"HitboxPlusClient": { "$path": "bootstrap/HitboxPlusClient.client.luau" },
+		"Example": {
+			"$className": "Folder",
+			"PunchServer": { "$path": "example/PunchServer.server.luau" },
+			"Punch": { "$path": "example/Punch" }
+		}
+	}
+}

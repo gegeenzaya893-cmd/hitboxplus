@@ -1,0 +1,9 @@
+[package]
+name = "gegeenzaya893-cmd/hitboxplus"
+description = "60 Hz player replication + lag-compensated server hitboxes for Roblox"
+version = "1.0.0"
+license = "Apache-2.0"
+authors = ["ELITE GAME$"]
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+include = ["src", "src/**", "default.project.json", "wally.toml", "LICENSE", "NOTICE", "README.md"]
