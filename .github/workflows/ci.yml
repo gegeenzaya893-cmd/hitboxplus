@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rojo
+        run: |
+          gh release download --repo rojo-rbx/rojo --pattern 'rojo-*-linux-x86_64.zip' --dir /tmp/rojo
+          unzip -o /tmp/rojo/*.zip -d /tmp/rojo
+          chmod +x /tmp/rojo/rojo
+          echo "/tmp/rojo" >> "$GITHUB_PATH"
+
+      - name: Build every project
+        run: |
+          mkdir -p dist
+          rojo build default.project.json -o dist/HitboxPlus-ModuleOnly.rbxm
+          rojo build install.project.json -o dist/HitboxPlus.rbxm
+          rojo build testplace.project.json -o dist/HitboxPlus-TestPlace.rbxl
+
+      - name: Build Studio files
+        run: python3 tools/build_studio.py dist
+
+      - name: Check version.json is valid
+        run: python3 -c "import json; d=json.load(open('version.json')); assert isinstance(d['latest'], str)"

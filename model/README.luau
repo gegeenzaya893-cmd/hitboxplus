@@ -18,6 +18,7 @@
 
 	UPDATES / DOCS
 	  github.com/gegeenzaya893-cmd/hitboxplus
+	  Creator Store: https://create.roblox.com/store/asset/93711385938812
 	  Turn on Game Settings > Security > Allow HTTP Requests to get update notices.
 
 	License: Apache-2.0. Keep the credit if you share a modified copy.

@@ -3,6 +3,8 @@
 **60 Hz player replication + lag-compensated server hitboxes for Roblox.**
 By **ELITE GAME$** · Apache-2.0
 
+**[Get it on the Creator Store](https://create.roblox.com/store/asset/93711385938812)**
+
 Roblox's default character replication feels like ~20 Hz, so other players look
 behind where they really are and melee/sword hitboxes miss. Hitbox Plus streams
 every character at 60 Hz in compact binary packets, renders them with adaptive
@@ -22,7 +24,7 @@ interpolation, and lets the server check hits at the moment the attacker saw the
 
 ### Creator Store model (easiest)
 
-1. Get **Hitbox Plus** from the Creator Store (or download `HitboxPlus-Model.rbxmx` from
+1. Get **[Hitbox Plus](https://create.roblox.com/store/asset/93711385938812)** from the Creator Store (or download `HitboxPlus-Model.rbxmx` from
    [Releases](https://github.com/gegeenzaya893-cmd/hitboxplus/releases/latest) and *Insert from File*).
 2. Leave it in **Workspace** and press **Play**. It sets itself up.
 

@@ -1,0 +1,13 @@
+# build output
+dist/
+*.rbxl
+*.rbxm
+*.rbxlx
+*.rbxmx
+*.lock
+sourcemap.json
+Packages/
+# editor
+.vscode/
+.DS_Store
+Thumbs.db

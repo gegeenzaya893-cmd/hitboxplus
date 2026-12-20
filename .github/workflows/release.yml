@@ -1,0 +1,52 @@
+name: Release
+
+# Push a tag like v1.0.0 -> builds the files and publishes a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rojo
+        run: |
+          gh release download --repo rojo-rbx/rojo --pattern 'rojo-*-linux-x86_64.zip' --dir /tmp/rojo
+          unzip -o /tmp/rojo/*.zip -d /tmp/rojo
+          chmod +x /tmp/rojo/rojo
+          echo "/tmp/rojo" >> "$GITHUB_PATH"
+
+      - name: Tag must match Config.Version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "Version = \"$TAG\"" src/HitboxPlus/Config.luau || { echo "Config.Version is not $TAG"; exit 1; }
+
+      - name: Build testing files (TestingMode = true)
+        run: |
+          mkdir -p dist
+          sed -i 's/TestingMode = false,/TestingMode = true,/' src/HitboxPlus/Config.luau
+          rojo build install.project.json -o dist/HitboxPlus-Testing.rbxm
+          rojo build testplace.project.json -o dist/HitboxPlus-TestPlace.rbxl
+
+      - name: Build release files (TestingMode = false)
+        run: |
+          sed -i 's/TestingMode = true,/TestingMode = false,/' src/HitboxPlus/Config.luau
+          grep -q "TestingMode = false," src/HitboxPlus/Config.luau
+          rojo build install.project.json -o dist/HitboxPlus.rbxm
+          rojo build default.project.json -o dist/HitboxPlus-ModuleOnly.rbxm
+
+      - name: Build Studio files (model, install, test place)
+        run: python3 tools/build_studio.py dist
+
+      - name: Publish GitHub Release
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Hitbox Plus $GITHUB_REF_NAME" \
+            --notes "See CHANGELOG.md. HitboxPlus-Model.rbxmx = drop in Workspace (auto setup). HitboxPlus.rbxm = install folder. HitboxPlus-TestPlace = ready-to-play test place with test tools on."
